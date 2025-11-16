@@ -1,0 +1,228 @@
+/* Wrapper sits nicely inside overlay content */
+.auth-page-wrapper {
+  width: 100%;
+  max-width: 900px;
+  min-height: 380px;
+  border-radius: 24px;
+  border: 1px solid #1f2937;
+  background: radial-gradient(circle at top left, #1e293b, #020617);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  color: #e5e7eb;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+}
+
+/* Each page (login / signup / forgot) */
+.page-section {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  gap: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(20px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* Show active page */
+.auth-page-wrapper.login .login-section {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.auth-page-wrapper.signup .signup-section {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.auth-page-wrapper.forgot .forgot-section {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* Panels */
+.content-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content-panel h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.content-panel p {
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+.form-panel {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-panel-center {
+  justify-content: center;
+}
+
+/* Form card */
+.form-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: rgba(15, 23, 42, 0.96);
+  border-radius: 18px;
+  padding: 20px 22px 24px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.auth-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.auth-close-btn:hover {
+  color: #f9fafb;
+}
+
+.form-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  margin-bottom: 16px;
+}
+
+/* Inputs & primary button */
+.form-card input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #374151;
+  background-color: #020617;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.form-card input::placeholder {
+  color: #6b7280;
+}
+
+.form-card input:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, #6366f1, #10b981);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Links & socials */
+.form-links {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-links-full {
+  justify-content: center;
+}
+
+.form-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.form-links a:hover {
+  text-decoration: underline;
+}
+
+.separator {
+  margin: 0 6px;
+}
+
+.social-login {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.social-icons {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-icons i {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.social-icons i:hover {
+  border-color: #6366f1;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .page-section {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .content-panel {
+    display: none; /* hide left side text on mobile */
+  }
+
+  .form-panel {
+    justify-content: center;
+  }
+
+  .form-card {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,217 @@
+/* RESET + BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top, #111827, #020617);
+}
+
+/* APP LAYOUT */
+.app-container {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* GENERIC SMALL PAGES (Trips / About / Contact) */
+.page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  color: #e5e7eb;
+  text-align: center;
+}
+
+.page h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #f9fafb;
+}
+
+.page p {
+  color: #9ca3af;
+  font-size: 1rem;
+}
+
+/* HOME PAGE LAYOUT (hero + carousel) */
+.home-hero {
+  width: 100%;
+  max-width: 1120px;
+  padding: 40px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Text */
+.home-text {
+  flex: 1;
+  max-width: 480px;
+}
+
+.home-text h1 {
+  font-size: 2.8rem;
+  color: #f9fafb;
+  margin-bottom: 12px;
+}
+
+.home-text p {
+  font-size: 0.98rem;
+  color: #9ca3af;
+  margin-bottom: 20px;
+}
+
+.home-explore-btn {
+  padding: 10px 24px;
+  border-radius: 32px;
+  border: none;
+  background: #6366f1;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+/* Carousel */
+.home-carousel-section {
+  flex: 1;
+  max-width: 520px;
+}
+
+.home-carousel {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #020617;
+}
+
+.home-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.home-carousel-item {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.home-carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-slide-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+
+/* Carousel nav */
+.home-carousel-nav {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.home-carousel-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 1rem;
+  cursor: pointer;
+  
+}
+
+/* Auth overlay */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.auth-overlay-content {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  padding: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .home-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 32px 16px;
+  }
+
+  .home-text {
+    max-width: 100%;
+  }
+
+  .home-carousel-section {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    padding: 24px 12px;
+  }
+
+  .home-text h1 {
+    font-size: 2.1rem;
+  }
+}
